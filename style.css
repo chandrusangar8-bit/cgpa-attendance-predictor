@@ -220,14 +220,14 @@ body.home-page {
   color: #94a3b8;
 }
 
-/* ================= PAGE 2: COMPACT AEC STUDENT PORTAL ================= */
+/* ================= PAGE 2: SPACIOUS AEC STUDENT PORTAL ================= */
 body.portal-page {
   position: relative;
   min-height: 100vh;
   color: #0f172a;
-  padding: 20px 16px;
+  padding: 32px 20px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   overflow-x: hidden;
 }
@@ -249,7 +249,7 @@ body.portal-page {
 
 .container {
   width: 100%;
-  max-width: 820px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
@@ -257,76 +257,140 @@ body.portal-page {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(8px);
-  padding: 10px 16px;
-  border-radius: 12px;
-  margin-bottom: 14px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  padding: 16px 24px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
 }
 
 .home-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   text-decoration: none;
   color: #111827;
   min-width: 0;
 }
 
 .home-icon-img {
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid #93c5fd;
+  border: 2px solid #93c5fd;
   flex-shrink: 0;
 }
 
 .brand-text {
   display: block;
   font-weight: bold;
-  font-size: 1.02rem;
+  font-size: 1.32rem;
   color: #0f172a;
 }
 
 .brand-subtext {
   display: block;
-  font-size: 0.76rem;
+  font-size: 0.92rem;
   color: #475569;
-  margin-top: 1px;
+  margin-top: 2px;
+}
+
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.back-home-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Separate CGPA / Attendance Switcher Tabs */
+.portal-mode-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 8px;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.mode-tab-btn {
+  flex: 1;
+  background: transparent;
+  color: #1e293b;
+  padding: 13px 18px;
+  border-radius: 10px;
+  font-size: 1.04rem;
+  font-weight: bold;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mode-tab-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.mode-tab-btn.active {
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .portal-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 20px;
   align-items: stretch;
 }
 
+.portal-grid.single-mode {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 880px;
+  margin: 0 auto;
+}
+
 .card {
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(6px);
-  border-radius: 12px;
-  padding: 16px;
-  min-height: 195px;
+  border-radius: 16px;
+  padding: 30px;
+  min-height: 300px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
 }
 
 .card-header {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 12px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .gpa-icon-box,
 .attendance-icon-box {
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -346,31 +410,97 @@ body.portal-page {
 
 .gpa-icon-box svg,
 .attendance-icon-box svg {
-  width: 17px;
-  height: 17px;
+  width: 24px;
+  height: 24px;
 }
 
 .card h2 {
-  font-size: 1.04rem;
+  font-size: 1.45rem;
   color: #0f172a;
+}
+
+/* Subject Count Bar */
+.subject-count-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.count-label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.subject-count-bar input {
+  flex: 0 1 160px;
+}
+
+/* Dynamic Subject Rows */
+.subject-rows-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.subject-row {
+  display: grid;
+  grid-template-columns: 84px minmax(180px, 1.8fr) minmax(110px, 0.9fr) minmax(140px, 1fr);
+  gap: 10px;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.subject-row-badge {
+  font-size: 0.88rem;
+  font-weight: bold;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.calculate-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.calculate-cgpa-btn {
+  min-width: 230px;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  background-color: #16a34a;
+}
+
+.calculate-cgpa-btn:hover {
+  background-color: #15803d;
 }
 
 .row-inputs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 input,
 select {
-  flex: 1;
+  flex: 1 1 180px;
   min-width: 0;
-  width: 100%;
-  padding: 9px 11px;
+  padding: 13px 15px;
   border: 1.5px solid #cbd5e1;
-  border-radius: 7px;
-  font-size: 0.9rem;
+  border-radius: 10px;
+  font-size: 1rem;
   color: #0f172a;
   background: #ffffff;
 }
@@ -386,12 +516,12 @@ select:focus {
 }
 
 button {
-  padding: 9px 15px;
+  padding: 13px 22px;
   background-color: #2563eb;
   color: #ffffff;
   border: none;
-  border-radius: 7px;
-  font-size: 0.9rem;
+  border-radius: 10px;
+  font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
 }
@@ -402,8 +532,8 @@ button:hover {
 
 .secondary-btn {
   background-color: #1e293b;
-  padding: 7px 12px;
-  font-size: 0.82rem;
+  padding: 11px 18px;
+  font-size: 0.96rem;
   flex-shrink: 0;
 }
 
@@ -411,45 +541,22 @@ button:hover {
   background-color: #0f172a;
 }
 
-.list {
-  list-style: none;
-  margin-bottom: 10px;
-}
-
-.list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 7px;
-  padding: 8px 10px;
-  margin-bottom: 6px;
-  font-size: 0.84rem;
-  word-break: break-word;
-}
-
-.delete-btn {
-  background-color: #ef4444;
-  padding: 5px 10px;
-  font-size: 0.78rem;
-  flex-shrink: 0;
-}
-
-.delete-btn:hover {
-  background-color: #dc2626;
-}
-
 .result-box {
   margin-top: auto;
   background-color: #eff6ff;
-  border-left: 4px solid #2563eb;
-  border-radius: 7px;
-  padding: 10px 12px;
-  font-size: 0.88rem;
-  line-height: 1.45;
+  border-left: 5px solid #2563eb;
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: 1.04rem;
+  line-height: 1.6;
   color: #0f172a;
+}
+
+.result-comment {
+  display: block;
+  margin-top: 6px;
+  color: #1e3a8a;
+  font-weight: bold;
 }
 
 /* ================= RESPONSIVE MOBILE & TABLET RULES ================= */
@@ -522,53 +629,85 @@ button:hover {
   /* Portal Page Tablet/Mobile */
   body.portal-page {
     align-items: flex-start;
-    padding: 14px 12px;
+    padding: 16px 12px;
   }
 
-  .portal-grid {
+  .portal-grid,
+  .portal-grid.single-mode {
     grid-template-columns: 1fr;
-    gap: 12px;
+    max-width: 100%;
+    gap: 14px;
+  }
+
+  .portal-mode-tabs {
+    flex-wrap: wrap;
+  }
+
+  .subject-row {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
   .top-bar {
-    padding: 10px 12px;
-    gap: 8px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .home-icon-img {
+    width: 38px;
+    height: 38px;
   }
 
   .brand-text {
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
 
   .brand-subtext {
-    font-size: 0.7rem;
-  }
-
-  .secondary-btn {
-    padding: 6px 10px;
     font-size: 0.76rem;
   }
 
+  .top-bar-actions {
+    gap: 6px;
+  }
+
+  .back-home-btn {
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .secondary-btn {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
   .card {
-    padding: 14px;
+    padding: 18px;
     min-height: auto;
   }
 
   .card h2 {
-    font-size: 0.98rem;
+    font-size: 1.15rem;
+  }
+
+  .subject-count-bar input {
+    flex: 1 1 100%;
+  }
+
+  .calculate-cgpa-btn {
+    width: 100%;
   }
 
   .row-inputs {
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 
   .row-inputs input,
   .row-inputs select,
   .row-inputs button {
     width: 100%;
-    font-size: 0.92rem;
-    padding: 10px 12px;
+    font-size: 0.98rem;
+    padding: 12px 14px;
   }
 }

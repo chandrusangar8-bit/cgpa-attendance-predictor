@@ -12,7 +12,7 @@
   <div class="portal-bg-blur" aria-hidden="true"></div>
 
   <div class="container">
-    <!-- Single Top Bar: AEC STUDENT PORTAL & Reset Data -->
+    <!-- Single Top Bar: AEC STUDENT PORTAL, Back to Home & Reset Data -->
     <header class="top-bar">
       <a href="index.html" class="home-brand" title="Back to Home">
         <img src="icon.jpeg" alt="AEC Student Portal Icon" class="home-icon-img" />
@@ -21,12 +21,22 @@
           <span class="brand-subtext">Annapoorana Engineering College</span>
         </div>
       </a>
-      <button id="clearAllBtn" class="secondary-btn" type="button">Reset Data</button>
+      <div class="top-bar-actions">
+        <a href="index.html" class="back-home-btn">&larr; Back to Home</a>
+        <button id="clearAllBtn" class="secondary-btn" type="button">Reset Data</button>
+      </div>
     </header>
 
-    <!-- Equal-Size 2-Column Portal Grid -->
-    <div class="portal-grid">
-      <!-- GPA / CGPA Section -->
+    <!-- Separate Mode Switcher -->
+    <div class="portal-mode-tabs" role="tablist" aria-label="Portal Mode">
+      <button type="button" class="mode-tab-btn active" data-mode="cgpa" id="modeCgpaBtn">CGPA Calculator</button>
+      <button type="button" class="mode-tab-btn" data-mode="attendance" id="modeAttendanceBtn">Attendance Predictor</button>
+      <button type="button" class="mode-tab-btn" data-mode="both" id="modeBothBtn">Both View</button>
+    </div>
+
+    <!-- Portal Grid -->
+    <div class="portal-grid" id="portalGrid">
+      <!-- GPA / CGPA Section (Dynamic Subject Rows) -->
       <section class="card" id="gpa-section">
         <div class="card-header">
           <span class="gpa-icon-box" aria-hidden="true">
@@ -38,24 +48,32 @@
           <h2>GPA / CGPA Calculator</h2>
         </div>
 
-        <div class="row-inputs">
-          <input type="text" id="subjectName" placeholder="Subject (e.g., DBMS)" />
-          <input type="number" id="credits" placeholder="Credits (e.g., 4)" min="0.5" max="10" step="0.5" />
-          <select id="gradePoint">
-            <option value="10">O (10)</option>
-            <option value="9">A+ (9)</option>
-            <option value="8">A (8)</option>
-            <option value="7">B+ (7)</option>
-            <option value="6">B (6)</option>
-            <option value="5">C (5)</option>
-          </select>
-          <button id="addSubjectBtn" type="button">Add</button>
+        <!-- Step 1: Ask total number of subjects -->
+        <div class="subject-count-bar">
+          <label for="subjectCountInput" class="count-label">Total Subjects:</label>
+          <input
+            type="number"
+            id="subjectCountInput"
+            min="1"
+            max="25"
+            step="1"
+            placeholder="e.g., 5"
+          />
+          <button id="generateRowsBtn" type="button">Create Rows</button>
         </div>
 
-        <ul id="subjectList" class="list"></ul>
+        <!-- Step 2: Dynamic rows (1st sub, 2nd sub, 3rd sub...) -->
+        <div id="subjectRowsContainer" class="subject-rows-container"></div>
+
+        <!-- Step 3: Centered Calculate button at the bottom -->
+        <div class="calculate-btn-wrap">
+          <button id="calculateCgpaBtn" type="button" class="calculate-cgpa-btn">
+            Calculate CGPA
+          </button>
+        </div>
 
         <div class="result-box" id="gpaResult">
-          Current GPA: <strong>0.00</strong> | Total Credits: <strong>0</strong>
+          Select total subjects, enter details for each row, and click Calculate CGPA.
         </div>
       </section>
 
@@ -106,6 +124,40 @@
         link.href = canvas.toDataURL("image/png");
       };
       img.src = "icon.jpeg";
+    })();
+
+    (function initPortalModeSwitcher() {
+      const gpaSection = document.getElementById("gpa-section");
+      const attendanceSection = document.getElementById("attendance-section");
+      const portalGrid = document.getElementById("portalGrid");
+      const tabButtons = document.querySelectorAll(".mode-tab-btn");
+
+      function applyMode(mode) {
+        const validMode = ["cgpa", "attendance", "both"].includes(mode) ? mode : "both";
+        gpaSection.style.display = validMode === "attendance" ? "none" : "";
+        attendanceSection.style.display = validMode === "cgpa" ? "none" : "";
+        portalGrid.classList.toggle("single-mode", validMode !== "both");
+
+        tabButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mode === validMode);
+        });
+
+        const url = new URL(window.location.href);
+        if (validMode === "both") {
+          url.searchParams.delete("mode");
+        } else {
+          url.searchParams.set("mode", validMode);
+        }
+        history.replaceState(null, "", url.toString());
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => applyMode(btn.dataset.mode));
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialMode = params.get("mode") || "both";
+      applyMode(initialMode);
     })();
   </script>
   <script src="script.js"></script>
